@@ -1,0 +1,100 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "darwin-arm64"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Service {
+  id              String    @id
+  icon            String
+  title           String
+  subtitle        String
+  description     String
+  longDescription String
+  color           String
+  iconBg          String
+  iconColor       String
+  accentColor     String
+  image           String
+  benefits        Benefit[]
+  features        String? // Storing as JSON string ["Feature 1", "Feature 2"]
+  pricing         Pricing[]
+}
+
+model Benefit {
+  id        Int     @id @default(autoincrement())
+  icon      String
+  text      String
+  serviceId String
+  service   Service @relation(fields: [serviceId], references: [id])
+}
+
+model Pricing {
+  id            Int     @id @default(autoincrement())
+  duration      String
+  price         String
+  originalPrice String? // Strike-through price
+  popular       Boolean
+  serviceId     String
+  service       Service @relation(fields: [serviceId], references: [id])
+}
+
+model Combo {
+  id              String @id
+  title           String
+  services        String // Storing as JSON string for simplicity ["Service A", "Service B"]
+  originalPrice   String
+  discountedPrice String
+  savings         String
+  duration        String
+  badge           String?
+  features        String? // Storing as JSON string ["Feature 1", "Feature 2"]
+}
+
+model Admin {
+  id       Int    @id @default(autoincrement())
+  username String @unique
+  password String
+}
+
+model Stat {
+  id    Int    @id @default(autoincrement())
+  label String
+  value String
+  icon  String // Store icon name as string
+}
+
+model Booking {
+  id          Int      @id @default(autoincrement())
+  name        String
+  email       String
+  phone       String
+  serviceId   String
+  serviceName String
+  date        String
+  time        String
+  duration    String   @default("Unknown")
+  price       String   @default("0")
+  status      String   @default("pending") // pending, confirmed, completed, cancelled
+  createdAt   DateTime @default(now())
+}
+
+
+model ActivityLog {
+  id        Int      @id @default(autoincrement())
+  adminName String
+  action    String
+  details   String?
+  createdAt DateTime @default(now())
+}
+
+model GalleryImage {
+  id       Int    @id @default(autoincrement())
+  src      String
+  alt      String
+  category String
+}

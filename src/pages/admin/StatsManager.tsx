@@ -49,7 +49,7 @@ const StatsManager = () => {
         }
     };
 
-    const handleUpdate = async (id: number, data: any) => {
+    const handleUpdate = async (id: string, data: any) => {
         try {
             await updateStat(id, data);
             toast({ title: "Stat Updated" });
@@ -58,7 +58,7 @@ const StatsManager = () => {
         }
     };
 
-    const handleDelete = async (id: number) => {
+    const handleDelete = async (id: string) => {
         if (!confirm('Are you sure?')) return;
         try {
             await deleteStat(id);

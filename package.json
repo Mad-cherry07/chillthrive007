@@ -12,7 +12,10 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "db:migrate": "npm run migrate:deploy --prefix server",
+    "db:seed": "npm run seed --prefix server",
+    "db:generate": "npm run generate --prefix server"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

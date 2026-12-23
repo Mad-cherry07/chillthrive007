@@ -4,8 +4,9 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url      = "file:./dev.db"
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
 }
 
 model Service {
@@ -20,72 +21,80 @@ model Service {
   iconColor       String
   accentColor     String
   image           String
+  features        String?
   benefits        Benefit[]
-  features        String? // Storing as JSON string ["Feature 1", "Feature 2"]
   pricing         Pricing[]
+  bookings        Booking[]
 }
 
 model Benefit {
-  id        Int     @id @default(autoincrement())
+  id        String  @id @default(cuid())
   icon      String
   text      String
   serviceId String
-  service   Service @relation(fields: [serviceId], references: [id])
+  service   Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@index([serviceId])
 }
 
 model Pricing {
-  id            Int     @id @default(autoincrement())
+  id            String  @id @default(cuid())
   duration      String
   price         String
-  originalPrice String? // Strike-through price
+  originalPrice String?
   popular       Boolean
   serviceId     String
-  service       Service @relation(fields: [serviceId], references: [id])
+  service       Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@index([serviceId])
 }
 
 model Combo {
-  id              String @id
+  id              String  @id
   title           String
-  services        String // Storing as JSON string for simplicity ["Service A", "Service B"]
+  services        String
   originalPrice   String
   discountedPrice String
   savings         String
   duration        String
   badge           String?
-  features        String? // Storing as JSON string ["Feature 1", "Feature 2"]
+  features        String?
 }
 
 model Admin {
-  id       Int    @id @default(autoincrement())
+  id       String @id @default(cuid())
   username String @unique
   password String
 }
 
 model Stat {
-  id    Int    @id @default(autoincrement())
+  id    String @id @default(cuid())
   label String
   value String
-  icon  String // Store icon name as string
+  icon  String
 }
 
 model Booking {
-  id          Int      @id @default(autoincrement())
+  id          String   @id @default(cuid())
   name        String
-  email       String
-  phone       String
+  email        String
+  phone        String
   serviceId   String
   serviceName String
   date        String
   time        String
   duration    String   @default("Unknown")
   price       String   @default("0")
-  status      String   @default("pending") // pending, confirmed, completed, cancelled
+  status      String   @default("pending")
   createdAt   DateTime @default(now())
+
+  service     Service @relation(fields: [serviceId], references: [id], onDelete: Restrict)
+
+  @@index([serviceId, date, time, status])
 }
 
-
 model ActivityLog {
-  id        Int      @id @default(autoincrement())
+  id        String   @id @default(cuid())
   adminName String
   action    String
   details   String?
@@ -93,7 +102,7 @@ model ActivityLog {
 }
 
 model GalleryImage {
-  id       Int    @id @default(autoincrement())
+  id       String @id @default(cuid())
   src      String
   alt      String
   category String

@@ -195,6 +195,7 @@ const Booking = () => {
                                             </label>
                                             <select
                                                 name="serviceId"
+                                                required
                                                 value={formData.serviceId}
                                                 onChange={handleInputChange}
                                                 className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:ring-2 focus:ring-ocean-deep/20 outline-none transition-all appearance-none"
@@ -232,6 +233,7 @@ const Booking = () => {
                                                 type="date"
                                                 name="date"
                                                 required
+                                                min={new Date().toISOString().split('T')[0]}
                                                 value={formData.date}
                                                 onChange={handleInputChange}
                                                 className="w-full px-4 py-3 rounded-xl border border-border bg-background focus:ring-2 focus:ring-ocean-deep/20 outline-none transition-all"

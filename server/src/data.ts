@@ -47,7 +47,7 @@ export const services = [
         iconBg: "bg-warmth/20",
         iconColor: "text-warmth",
         accentColor: "warmth",
-        image: "http://localhost:5001/uploads/jacuzzi-therapy.jpg",
+        image: "https://ewaleviionoxsodttzlq.supabase.co/storage/v1/object/public/chill-thrive-assets/uploads/jacuzzi-therapy.jpg",
     },
     {
         id: "steam",

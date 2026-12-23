@@ -5,21 +5,24 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-    console.log('Seeding database...');
+    console.log('Seeding application data safely...');
 
-    // Clear existing data
-    await prisma.benefit.deleteMany();
-    await prisma.pricing.deleteMany();
-    await prisma.service.deleteMany();
-    await prisma.combo.deleteMany();
-    await prisma.admin.deleteMany();
-    await prisma.stat.deleteMany();
-
-    // Seed Services
     for (const service of services) {
-        console.log(`Creating service: ${service.title}`);
-        await prisma.service.create({
-            data: {
+        await prisma.service.upsert({
+            where: { id: service.id },
+            update: {
+                icon: service.icon,
+                title: service.title,
+                subtitle: service.subtitle,
+                description: service.description,
+                longDescription: service.longDescription,
+                color: service.color,
+                iconBg: service.iconBg,
+                iconColor: service.iconColor,
+                accentColor: service.accentColor,
+                image: service.image,
+            },
+            create: {
                 id: service.id,
                 icon: service.icon,
                 title: service.title,
@@ -31,28 +34,43 @@ async function main() {
                 iconColor: service.iconColor,
                 accentColor: service.accentColor,
                 image: service.image,
-                benefits: {
-                    create: service.benefits.map((b) => ({
-                        icon: b.icon,
-                        text: b.text,
-                    })),
-                },
-                pricing: {
-                    create: service.pricing.map((p) => ({
-                        duration: p.duration,
-                        price: p.price,
-                        popular: p.popular,
-                    })),
-                },
             },
+        });
+
+        await prisma.benefit.deleteMany({ where: { serviceId: service.id } });
+        await prisma.pricing.deleteMany({ where: { serviceId: service.id } });
+
+        await prisma.benefit.createMany({
+            data: service.benefits.map((benefit) => ({
+                icon: benefit.icon,
+                text: benefit.text,
+                serviceId: service.id,
+            })),
+        });
+
+        await prisma.pricing.createMany({
+            data: service.pricing.map((pricing) => ({
+                duration: pricing.duration,
+                price: pricing.price,
+                popular: pricing.popular,
+                serviceId: service.id,
+            })),
         });
     }
 
-    // Seed Combos
     for (const combo of combos) {
-        console.log(`Creating combo: ${combo.title}`);
-        await prisma.combo.create({
-            data: {
+        await prisma.combo.upsert({
+            where: { id: combo.id },
+            update: {
+                title: combo.title,
+                services: JSON.stringify(combo.services),
+                originalPrice: combo.originalPrice,
+                discountedPrice: combo.discountedPrice,
+                savings: combo.savings,
+                duration: combo.duration,
+                badge: combo.badge || null,
+            },
+            create: {
                 id: combo.id,
                 title: combo.title,
                 services: JSON.stringify(combo.services),
@@ -65,26 +83,19 @@ async function main() {
         });
     }
 
-    // Seed Admin
-    console.log('Creating admins...');
-    const defaultPassword = bcrypt.hashSync('admin123', 10);
-    await prisma.admin.create({
-        data: {
-            username: 'admin',
-            password: defaultPassword,
-        }
+    const adminUsername = process.env.SEED_ADMIN_USERNAME?.trim();
+    const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+
+    if (!adminUsername || !adminPassword) {
+        throw new Error('SEED_ADMIN_USERNAME and SEED_ADMIN_PASSWORD are required');
+    }
+
+    await prisma.admin.upsert({
+        where: { username: adminUsername },
+        update: { password: await bcrypt.hash(adminPassword, 12) },
+        create: { username: adminUsername, password: await bcrypt.hash(adminPassword, 12) },
     });
 
-    const superiorPassword = bcrypt.hashSync('akash102', 10);
-    await prisma.admin.create({
-        data: {
-            username: 'AKASH',
-            password: superiorPassword,
-        }
-    });
-
-    // Seed Stats
-    console.log('Creating initial stats...');
     const stats = [
         { label: 'Happy Clients', value: '200+', icon: 'Users' },
         { label: 'Years Experience', value: '5+', icon: 'Calendar' },
@@ -92,19 +103,20 @@ async function main() {
     ];
 
     for (const stat of stats) {
-        await prisma.stat.create({
-            data: stat
-        });
+        const existing = await prisma.stat.findFirst({ where: { label: stat.label } });
+        if (existing) {
+            await prisma.stat.update({ where: { id: existing.id }, data: stat });
+        } else {
+            await prisma.stat.create({ data: stat });
+        }
     }
 
-    console.log('Seeding finished.');
+    console.log('Safe seeding finished.');
 }
 
 main()
-    .catch((e) => {
-        console.error(e);
+    .catch((error) => {
+        console.error(error);
         process.exit(1);
     })
-    .finally(async () => {
-        await prisma.$disconnect();
-    });
+    .finally(async () => prisma.$disconnect());

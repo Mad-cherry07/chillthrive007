@@ -1,4 +1,4 @@
-const API_URL = '/api';
+const API_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
 
 const getHeaders = () => {
     const token = localStorage.getItem('adminToken');
@@ -131,7 +131,7 @@ export const createStat = async (data: any) => {
     return response.json();
 };
 
-export const updateStat = async (id: number, data: any) => {
+export const updateStat = async (id: string, data: any) => {
     const response = await fetch(`${API_URL}/admin/stats/${id}`, {
         method: 'PUT',
         headers: getHeaders(),
@@ -141,7 +141,7 @@ export const updateStat = async (id: number, data: any) => {
     return response.json();
 };
 
-export const deleteStat = async (id: number) => {
+export const deleteStat = async (id: string) => {
     const response = await fetch(`${API_URL}/admin/stats/${id}`, {
         method: 'DELETE',
         headers: getHeaders()
@@ -209,11 +209,33 @@ export const addGalleryImage = async (data: any) => {
     return response.json();
 };
 
-export const deleteGalleryImage = async (id: number) => {
+export const deleteGalleryImage = async (id: string) => {
     const response = await fetch(`${API_URL}/admin/gallery/${id}`, {
         method: 'DELETE',
         headers: getHeaders()
     });
     if (!response.ok) throw new Error('Failed to delete gallery image');
     return response.text();
+};
+
+export const updateBookingStatus = async (id: string, data: { status: 'pending' | 'confirmed' | 'completed' | 'cancelled'; date?: string; time?: string }) => {
+    const response = await fetch(`${API_URL}/admin/bookings/${id}`, {
+        method: 'PATCH',
+        headers: getHeaders(),
+        body: JSON.stringify(data)
+    });
+    if (!response.ok) throw new Error('Failed to update booking');
+    return response.json();
+};
+
+export const exportBookings = async () => {
+    const response = await fetch(`${API_URL}/admin/bookings/export`, { headers: getHeaders() });
+    if (!response.ok) throw new Error('Failed to export bookings');
+    return response.blob();
+};
+
+export const fetchBookingsAdmin = async () => {
+    const response = await fetch(`${API_URL}/admin/bookings`, { headers: getHeaders() });
+    if (!response.ok) throw new Error('Failed to fetch bookings');
+    return response.json();
 };

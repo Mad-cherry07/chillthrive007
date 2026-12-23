@@ -57,11 +57,24 @@ const Dashboard = () => {
 
             {/* Main Content */}
             <main className="flex-1 overflow-y-auto">
-                <header className="bg-white dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-800 p-4 md:hidden flex justify-between items-center">
-                    <h1 className="text-xl font-bold">Admin Panel</h1>
-                    <Button variant="ghost" size="icon" onClick={handleLogout}>
-                        <LogOut className="w-5 h-5" />
-                    </Button>
+                <header className="bg-white dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-800 p-4 md:hidden">
+                    <div className="flex justify-between items-center">
+                        <h1 className="text-xl font-bold">Admin Panel</h1>
+                        <Button variant="ghost" size="icon" onClick={handleLogout}>
+                            <LogOut className="w-5 h-5" />
+                        </Button>
+                    </div>
+                    <nav className="mt-3 flex gap-2 overflow-x-auto pb-1" aria-label="Admin navigation">
+                        {navItems.map((item) => (
+                            <Link
+                                key={item.path}
+                                to={item.path}
+                                className={`whitespace-nowrap px-3 py-2 rounded-lg text-sm ${location.pathname === item.path ? 'bg-teal-50 text-teal-600' : 'bg-gray-100 text-gray-600'}`}
+                            >
+                                {item.label}
+                            </Link>
+                        ))}
+                    </nav>
                 </header>
                 <div className="p-8">
                     <Outlet />

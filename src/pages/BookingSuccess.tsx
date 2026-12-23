@@ -33,11 +33,11 @@ const BookingSuccess = () => {
                     </motion.div>
 
                     <h1 className="font-serif text-3xl md:text-4xl font-bold text-foreground mb-4">
-                        Booking Confirmed!
+                        Booking Request Received!
                     </h1>
 
                     <p className="text-muted-foreground text-lg mb-8">
-                        Your session has been successfully booked. A confirmation email with all the details has been sent to your inbox.
+                        Your session request is saved. Chill Thrive will confirm availability and contact you before your visit.
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">

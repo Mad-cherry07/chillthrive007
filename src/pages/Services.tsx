@@ -165,6 +165,12 @@ const Services = () => {
                       <img
                         src={service.image}
                         alt={service.title}
+                        onError={(event) => {
+                          event.currentTarget.onerror = null;
+                          event.currentTarget.src = service.id === 'jacuzzi'
+                            ? 'https://ewaleviionoxsodttzlq.supabase.co/storage/v1/object/public/chill-thrive-assets/uploads/jacuzzi-therapy.jpg'
+                            : '/placeholder.svg';
+                        }}
                         className="w-full h-80 lg:h-[500px] object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className={`absolute inset-0 bg-gradient-to-t ${service.color} opacity-20`} />
@@ -228,10 +234,12 @@ const Services = () => {
                           const effectiveSelectedIndex = selectedOptions[service.id] ?? service.pricing.findIndex((p: any) => p.popular) ?? 0;
                           const isActive = effectiveSelectedIndex === i;
                           return (
-                            <div
+                            <button
+                              type="button"
                               key={i}
                               onClick={() => handleOptionSelect(service.id, i)}
-                              className={`relative border rounded-xl p-4 transition-all cursor-pointer ${isActive
+                              aria-pressed={isActive}
+                              className={`relative border rounded-xl p-4 text-left transition-all cursor-pointer ${isActive
                                 ? "border-accent bg-accent/10 shadow-md ring-1 ring-accent"
                                 : "border-border hover:border-accent/50 hover:bg-accent/5"
                                 }`}
@@ -257,7 +265,7 @@ const Services = () => {
                                   )}
                                 </div>
                               </div>
-                            </div>
+                            </button>
                           );
                         })}
                       </div>
@@ -376,7 +384,11 @@ const Services = () => {
                 </div>
 
                 {/* CTA */}
-                <Button variant="ocean" className="w-full">
+                <Button
+                  variant="ocean"
+                  className="w-full"
+                  onClick={() => navigate('/booking')}
+                >
                   Book Now
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
@@ -413,11 +425,11 @@ const Services = () => {
                 power of premium wellness therapy.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button variant="hero" size="lg">
+                <Button variant="hero" size="lg" onClick={() => navigate('/booking')}>
                   Book a Session
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
-                <Button variant="heroOutline" size="lg">
+                <Button variant="heroOutline" size="lg" onClick={() => navigate('/#contact')}>
                   Contact Us
                 </Button>
               </div>

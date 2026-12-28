@@ -64,17 +64,17 @@ export const CTASection = () => {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/services">
+            <Link to="/booking">
               <Button variant="frost" size="xl">
                 Book Your First Session
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Button>
             </Link>
-            <a href="#contact">
+            <Link to="/#contact">
               <Button variant="heroOutline" size="xl">
                 Contact Us
               </Button>
-            </a>
+            </Link>
           </div>
 
           {/* Trust badges */}

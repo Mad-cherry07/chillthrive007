@@ -12,7 +12,7 @@ import bookingRoutes from './routes/bookings';
 const app = express();
 const prisma = new PrismaClient();
 const port = process.env.PORT || 5001;
-const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:8080')
+const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:8080,https://chillthrive07.vercel.app,https://chillthrive007-main.vercel.app')
     .split(',')
     .map(origin => origin.trim())
     .filter(Boolean);

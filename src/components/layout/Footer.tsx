@@ -107,10 +107,16 @@ export const Footer = () => {
                 <Mail className="w-4 h-4" />
                 <span>thrivechill@gmail.com</span>
               </a>
-              <div className="flex items-start gap-3 text-white/70">
+              <a
+                href="https://share.google/u3J51MLj5wSYrplGJ"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit Chill Thrive on Google Maps"
+                className="flex items-start gap-3 text-white/70 hover:text-white transition-colors"
+              >
                 <MapPin className="w-4 h-4 mt-1" />
                 <span>Plot No - 3, Beside Avalon Buss Hub, Vesu, Near Indian Bank, SD Jain School Lane, Piplod, Surat-395007, Gujarat</span>
-              </div>
+              </a>
             </div>
 
             {/* Social */}
@@ -119,9 +125,23 @@ export const Footer = () => {
                 href="https://www.instagram.com/chill.thrive/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Visit Chill Thrive on Instagram"
                 className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-ice/20 transition-colors"
               >
                 <Instagram className="w-5 h-5" />
+              </a>
+              <a
+                href="https://whatsapp.com/channel/0029VbCIZLwLNSZyatmuvw2f"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Join the Chill Thrive WhatsApp channel"
+                title="Join the cold club on WhatsApp"
+                className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-emerald-500/20 transition-colors"
+              >
+                <svg viewBox="0 0 32 32" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M16 3.5a12.5 12.5 0 0 0-10.7 19L4 28l5.7-1.5A12.5 12.5 0 1 0 16 3.5Z" />
+                  <path d="M11.1 9.6c.4-.5.9-.7 1.4-.3l1.4 1.8c.3.4.3.8-.1 1.2l-.9.8c.7 1.4 1.8 2.5 3.2 3.2l.8-.9c.4-.4.8-.4 1.2-.1l1.8 1.4c.4.3.2 1-.2 1.4-.7.7-1.7 1-2.6.7-3.8-1-6.7-3.9-7.7-7.7-.3-.9 0-1.9.7-2.6Z" />
+                </svg>
               </a>
             </div>
           </div>

@@ -5,8 +5,24 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { fetchGallery } from "../../lib/api";
 
+const uploadedGalleryImages = [
+    { src: "1769271204591-636493046.jpeg", alt: "Guest enjoying a cold plunge", category: "Cold immersion" },
+    { src: "1769271538357-200789615.jpeg", alt: "A calm steam bath session", category: "Steam therapy" },
+    { src: "1769432336084-65940311.jpeg", alt: "Chill Thrive hydrotherapy space", category: "Our sanctuary" },
+    { src: "1769432786453-603795747.jpeg", alt: "Chill Thrive wellness facilities", category: "Our sanctuary" },
+    { src: "1769448950776-280851937.jpeg", alt: "Chill Thrive welcome area", category: "At Chill Thrive" },
+    { src: "1769453042630-155272720.webp", alt: "Guests enjoying the recovery pools", category: "Cold immersion" },
+    { src: "1769453054264-470663559.webp", alt: "Outdoor cold plunge session", category: "Cold immersion" },
+    { src: "1769453067546-96122417.jpeg", alt: "Guest relaxing in the ice bath", category: "Cold immersion" },
+    { src: "1769453083596-701853970.webp", alt: "Cold plunge at Chill Thrive", category: "Cold immersion" },
+    { src: "jacuzzi-therapy.jpg", alt: "Relaxing jacuzzi therapy", category: "Jacuzzi therapy" },
+].map((image) => ({
+    ...image,
+    src: `https://ewaleviionoxsodttzlq.supabase.co/storage/v1/object/public/chill-thrive-assets/uploads/${image.src}`,
+}));
+
 export const GallerySection = () => {
-    const [galleryImages, setGalleryImages] = useState<any[]>([]);
+    const [galleryImages, setGalleryImages] = useState<any[]>(uploadedGalleryImages);
 
     useEffect(() => {
         const loadImages = async () => {
@@ -14,15 +30,6 @@ export const GallerySection = () => {
                 const data = await fetchGallery();
                 if (data && data.length > 0) {
                     setGalleryImages(data);
-                } else {
-                    // Fallback or empty? content is cleaner if empty or we could keep hardcoded as default if DB is empty.
-                    // But user wants to DELETE, so let's respect DB state even if empty.
-                    // However, to avoid broken look on first load before they add anything, 
-                    // maybe I should keep the hardcoded list as a default ONLY if the fetch returns nothing AND 
-                    // we want to show something. But safer to just show what's in DB.
-                    // actually, I'll keep the hardcoded array as a fallback CONSTANT in case we want to revert, 
-                    // but for now set state to data.
-                    setGalleryImages([]);
                 }
             } catch (error) {
                 console.error("Failed to load gallery", error);
@@ -31,9 +38,6 @@ export const GallerySection = () => {
         loadImages();
     }, []);
 
-    // If no images in DB, show nothing or maybe a message? 
-    // Or we can leave the hardcoded ones if DB is empty to prevent empty section on first run?
-    // Let's rely on DB. If empty, section is hidden or empty grid.
     return (
         <section id="gallery" className="py-24 bg-white dark:bg-slate-950 relative overflow-hidden">
             <div className="container mx-auto px-4 lg:px-8">
@@ -82,11 +86,6 @@ export const GallerySection = () => {
                         </motion.div>
                     ))}
                 </div>
-                {galleryImages.length === 0 && (
-                    <p className="mt-8 text-center text-muted-foreground">
-                        Gallery photos are coming soon.
-                    </p>
-                )}
             </div>
         </section>
     );

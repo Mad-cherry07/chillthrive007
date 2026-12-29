@@ -15,7 +15,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ORIGINS
-        value: https://chillthrive007-main.vercel.app
+        value: https://chillthrive07.vercel.app,https://chillthrive007-main.vercel.app
       - key: SEED_ADMIN_USERNAME
         sync: false
       - key: SEED_ADMIN_PASSWORD

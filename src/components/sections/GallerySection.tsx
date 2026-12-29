@@ -34,8 +34,6 @@ export const GallerySection = () => {
     // If no images in DB, show nothing or maybe a message? 
     // Or we can leave the hardcoded ones if DB is empty to prevent empty section on first run?
     // Let's rely on DB. If empty, section is hidden or empty grid.
-    if (galleryImages.length === 0) return null;
-
     return (
         <section id="gallery" className="py-24 bg-white dark:bg-slate-950 relative overflow-hidden">
             <div className="container mx-auto px-4 lg:px-8">
@@ -57,7 +55,6 @@ export const GallerySection = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {/* ... existing gallery map ... */}
                     {galleryImages.map((image, index) => (
                         <motion.div
                             key={image.id || index}
@@ -85,6 +82,11 @@ export const GallerySection = () => {
                         </motion.div>
                     ))}
                 </div>
+                {galleryImages.length === 0 && (
+                    <p className="mt-8 text-center text-muted-foreground">
+                        Gallery photos are coming soon.
+                    </p>
+                )}
             </div>
         </section>
     );

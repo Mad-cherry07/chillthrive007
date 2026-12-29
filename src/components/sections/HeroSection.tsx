@@ -64,7 +64,6 @@ export const HeroSection = () => {
             transition={{ duration: 0.8, delay: 0.4 }}
             className="font-serif text-4xl md:text-6xl lg:text-7xl font-semibold text-white leading-tight mb-6"
           >
-            Welcome to{" "}
             <span className="text-ice">Chill Thrive</span>
           </motion.h1>
 
